@@ -1,18 +1,17 @@
 require('./bootstrap');
+
 import React from 'react';
-import ReactDOM from 'react-dom';
-import Home from './components/Home';
-import About from './components/About';
-import Contact from './components/Contact';
+import { createRoot } from 'react-dom/client';
+import AppRouter from './components/Routers';
+import '../sass/adminlogs.scss';
+import '../sass/dashboard.scss';
+import '../sass/student.scss';
+import '../sass/faculty.scss';
+import '../sass/archive.scss';
+import '../sass/report.scss';
 
-if (document.getElementById('home-root')) {
-    ReactDOM.render(<Home />, document.getElementById('home-root'));
-}
-
-if (document.getElementById('about-root')) {
-    ReactDOM.render(<About />, document.getElementById('about-root'));
-}
-
-if (document.getElementById('contact-root')) {
-    ReactDOM.render(<Contact />, document.getElementById('contact-root'));
+const container = document.getElementById('admin-root');
+if (container) {
+  const root = createRoot(container);
+  root.render(<AppRouter />);
 }

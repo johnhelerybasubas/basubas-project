@@ -21,6 +21,7 @@ export default function Faculty() {
     employeeId: '',
     facultyRank: '',
     department: '',
+    employmentType: '',
     dateHired: '',
     email: '',
     phone: '',
@@ -36,13 +37,10 @@ export default function Faculty() {
     'Lecturer'
   ];
 
-  const departments = [
-    'Liberal Arts',
-    'Business',
-    'Computer Studies Program',
-    'Engineering',
-    'Nursing'
-  ];
+  // Dynamic departments from backend
+  const [departments, setDepartments] = useState([]);
+
+  const employmentTypes = ['Full-Time', 'Part-Time'];
 
   const sexOptions = ['Male', 'Female'];
 
@@ -51,9 +49,23 @@ export default function Faculty() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // Fetch departments from backend
+  const fetchDepartments = async () => {
+    try {
+      const response = await fetch('/api/departments');
+      const data = await response.json();
+      if (data.success) {
+        setDepartments(data.departments.map(dept => dept.name));
+      }
+    } catch (err) {
+      console.error('Error fetching departments:', err);
+    }
+  };
+
   // Fetch faculty members on component mount
   useEffect(() => {
     fetchFaculties();
+    fetchDepartments();
   }, []);
 
   // Fetch faculty from API
@@ -126,6 +138,7 @@ export default function Faculty() {
           employeeId: '',
           facultyRank: '',
           department: '',
+          employmentType: '',
           dateHired: '',
           email: '',
           phone: '',
@@ -168,6 +181,7 @@ export default function Faculty() {
       employeeId: '',
       facultyRank: '',
       department: '',
+      employmentType: '',
       dateHired: '',
       email: '',
       phone: '',
@@ -187,6 +201,7 @@ export default function Faculty() {
       employeeId: faculty.employee_id,
       facultyRank: faculty.faculty_rank,
       department: faculty.department,
+      employmentType: faculty.employment_type || '',
       dateHired: faculty.date_hired,
       email: faculty.email,
       phone: faculty.phone,
@@ -220,6 +235,7 @@ export default function Faculty() {
           employeeId: '',
           facultyRank: '',
           department: '',
+          employmentType: '',
           dateHired: '',
           email: '',
           phone: '',
@@ -256,6 +272,7 @@ export default function Faculty() {
       employeeId: '',
       facultyRank: '',
       department: '',
+      employmentType: '',
       dateHired: '',
       email: '',
       phone: '',
@@ -285,7 +302,7 @@ export default function Faculty() {
   return (
     <div className="dashboard-shell">
       <aside className="sidebar">
-        <div className="user-profile">
+        <div className="user-profile" onClick={() => navigate('/profile')} style={{ cursor: 'pointer' }}>
           <div className="profile-pic">
             <img src="/images/default-avatar.png" alt="User" onError={(e) => e.target.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="%23ddd"/><text x="50%" y="50%" text-anchor="middle" dy=".3em" fill="%23999" font-size="16">JH</text></svg>'} />
           </div>
@@ -316,7 +333,7 @@ export default function Faculty() {
             <span className="menu-icon">📊</span>
             Report
           </button>
-          <button className="menu-item">
+          <button className="menu-item" onClick={() => navigate('/settings')}>
             <span className="menu-icon">⚙️</span>
             Settings
           </button>
@@ -464,6 +481,17 @@ export default function Faculty() {
                     <option value="">Department</option>
                     {departments.map(dept => (
                       <option key={dept} value={dept}>{dept}</option>
+                    ))}
+                  </select>
+                  <select
+                    name="employmentType"
+                    value={formData.employmentType}
+                    onChange={handleInputChange}
+                    required
+                  >
+                    <option value="">Employment Type</option>
+                    {employmentTypes.map(type => (
+                      <option key={type} value={type}>{type}</option>
                     ))}
                   </select>
                   <input
@@ -627,6 +655,17 @@ export default function Faculty() {
                     <option value="">Department</option>
                     {departments.map(dept => (
                       <option key={dept} value={dept}>{dept}</option>
+                    ))}
+                  </select>
+                  <select
+                    name="employmentType"
+                    value={formData.employmentType}
+                    onChange={handleInputChange}
+                    required
+                  >
+                    <option value="">Employment Type</option>
+                    {employmentTypes.map(type => (
+                      <option key={type} value={type}>{type}</option>
                     ))}
                   </select>
                   <input

@@ -19,7 +19,7 @@ class student extends Model
         'course',
         'department',
         'year_level',
-        'date_enrolled',
+        'academic_year',
         'email',
         'phone',
         'address',
@@ -29,7 +29,6 @@ class student extends Model
 
     protected $casts = [
         'date_of_birth' => 'date',
-        'date_enrolled' => 'date',
         'is_archived' => 'boolean'
     ];
 }

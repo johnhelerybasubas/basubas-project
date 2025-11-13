@@ -18,6 +18,7 @@ class faculty extends Model
         'employee_id',
         'faculty_rank',
         'department',
+        'employment_type',
         'date_hired',
         'email',
         'phone',

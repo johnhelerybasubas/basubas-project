@@ -50,7 +50,7 @@ export const studentAPI = {
       course: data.course,
       department: data.department,
       year_level: data.yearLevel,
-      date_enrolled: data.dateEnrolled,
+      academic_year: data.academicYear,
       email: data.email,
       phone: data.phone,
       address: data.address
@@ -89,7 +89,7 @@ export const studentAPI = {
       course: data.course,
       department: data.department,
       year_level: data.yearLevel,
-      date_enrolled: data.dateEnrolled,
+      academic_year: data.academicYear,
       email: data.email,
       phone: data.phone,
       address: data.address
@@ -162,6 +162,7 @@ export const facultyAPI = {
       employee_id: data.employeeId,
       faculty_rank: data.facultyRank,
       department: data.department,
+      employment_type: data.employmentType,
       date_hired: data.dateHired,
       email: data.email,
       phone: data.phone,
@@ -200,6 +201,7 @@ export const facultyAPI = {
       employee_id: data.employeeId,
       faculty_rank: data.facultyRank,
       department: data.department,
+      employment_type: data.employmentType,
       date_hired: data.dateHired,
       email: data.email,
       phone: data.phone,
@@ -281,4 +283,33 @@ export const archiveAPI = {
   }
 };
 
-export default { studentAPI, facultyAPI, dashboardAPI, archiveAPI };
+// Report API
+export const reportAPI = {
+  // Get student report data
+  getStudentReport: (params = {}) => {
+    return axios.get(`${API_BASE_URL}/reports/students`, { params });
+  },
+
+  // Get faculty report data
+  getFacultyReport: (params = {}) => {
+    return axios.get(`${API_BASE_URL}/reports/faculty`, { params });
+  },
+
+  // Export student report to CSV
+  exportStudentReport: (params = {}) => {
+    return axios.get(`${API_BASE_URL}/reports/students/export`, { 
+      params,
+      responseType: 'blob'
+    });
+  },
+
+  // Export faculty report to CSV
+  exportFacultyReport: (params = {}) => {
+    return axios.get(`${API_BASE_URL}/reports/faculty/export`, { 
+      params,
+      responseType: 'blob'
+    });
+  }
+};
+
+export default { studentAPI, facultyAPI, dashboardAPI, archiveAPI, reportAPI };

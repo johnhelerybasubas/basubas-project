@@ -13,6 +13,8 @@ class Course extends Model
         'name',
         'code',
         'description',
+        'duration',
+        'credits',
         'department_id',
         'units',
         'is_active'

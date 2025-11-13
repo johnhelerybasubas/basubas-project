@@ -15,8 +15,14 @@ export default function Archive() {
     faculty: 0
   });
 
+  // Dynamic courses and departments from backend
+  const [courses, setCourses] = useState(['All Courses']);
+  const [departments, setDepartments] = useState(['All Departments']);
+
   useEffect(() => {
     fetchArchivedRecords();
+    fetchCourses();
+    fetchDepartments();
   }, []);
 
   useEffect(() => {
@@ -26,6 +32,30 @@ export default function Archive() {
 
     return () => clearTimeout(delayDebounceFn);
   }, [searchQuery, selectedCourse, selectedDepartment]);
+
+  const fetchCourses = async () => {
+    try {
+      const response = await fetch('/api/courses');
+      const data = await response.json();
+      if (data.success) {
+        setCourses(['All Courses', ...data.courses.map(course => course.name)]);
+      }
+    } catch (err) {
+      console.error('Error fetching courses:', err);
+    }
+  };
+
+  const fetchDepartments = async () => {
+    try {
+      const response = await fetch('/api/departments');
+      const data = await response.json();
+      if (data.success) {
+        setDepartments(['All Departments', ...data.departments.map(dept => dept.name)]);
+      }
+    } catch (err) {
+      console.error('Error fetching departments:', err);
+    }
+  };
 
   const fetchArchivedRecords = async () => {
     try {
@@ -48,24 +78,6 @@ export default function Archive() {
       setLoading(false);
     }
   };
-
-  const courses = [
-    'All Courses',
-    'Arts & Literature',
-    'Business Administration',
-    'Computer Science',
-    'Engineering',
-    'Nursing'
-  ];
-
-  const departments = [
-    'All Departments',
-    'Liberal Arts',
-    'Business',
-    'Computer Studies Program',
-    'Engineering',
-    'Nursing'
-  ];
 
   const handleRestore = async (type, id, name) => {
     if (window.confirm(`Are you sure you want to restore ${name}?`)) {
@@ -109,7 +121,7 @@ export default function Archive() {
     <div className="archive-page">
       {/* Sidebar */}
       <div className="sidebar">
-        <div className="user-profile">
+        <div className="user-profile" onClick={() => navigate('/profile')} style={{ cursor: 'pointer' }}>
           <div className="profile-pic">
             <img src="/images/default-avatar.png" alt="User" onError={(e) => e.target.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="%23ddd"/><text x="50%" y="50%" text-anchor="middle" dy=".3em" fill="%23999" font-size="16">JH</text></svg>'} />
           </div>
@@ -140,7 +152,7 @@ export default function Archive() {
             <span className="menu-icon">📊</span>
             Report
           </button>
-          <button className="menu-item">
+          <button className="menu-item" onClick={() => navigate('/settings')}>
             <span className="menu-icon">⚙️</span>
             Settings
           </button>

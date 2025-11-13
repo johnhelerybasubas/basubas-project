@@ -6,6 +6,11 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\FacultyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ArchiveController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\AcademicYearController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/contacts', [ContactController::class, 'index']);
 Route::post('/contacts', [ContactController::class, 'store']);
@@ -44,3 +49,45 @@ Route::delete('/faculties/{id}', [FacultyController::class, 'destroy']);
 Route::post('/faculties/{id}/archive', [FacultyController::class, 'archive']);
 Route::post('/faculties/{id}/restore', [FacultyController::class, 'restore']);
 Route::get('/faculties/archived/list', [FacultyController::class, 'archived']);
+
+// Report routes
+Route::get('/reports/students', [ReportController::class, 'getStudentReport']);
+Route::get('/reports/faculty', [ReportController::class, 'getFacultyReport']);
+Route::get('/reports/students/export', [ReportController::class, 'exportStudentReport']);
+Route::get('/reports/faculty/export', [ReportController::class, 'exportFacultyReport']);
+
+// Course routes
+Route::get('/courses', [CourseController::class, 'index']);
+Route::post('/courses', [CourseController::class, 'store']);
+Route::get('/courses/{id}', [CourseController::class, 'show']);
+Route::put('/courses/{id}', [CourseController::class, 'update']);
+Route::delete('/courses/{id}', [CourseController::class, 'destroy']);
+Route::post('/courses/{id}/archive', [CourseController::class, 'archive']);
+Route::post('/courses/{id}/restore', [CourseController::class, 'restore']);
+Route::get('/courses/archived/list', [CourseController::class, 'archived']);
+
+// Department routes
+Route::get('/departments', [DepartmentController::class, 'index']);
+Route::post('/departments', [DepartmentController::class, 'store']);
+Route::get('/departments/{id}', [DepartmentController::class, 'show']);
+Route::put('/departments/{id}', [DepartmentController::class, 'update']);
+Route::delete('/departments/{id}', [DepartmentController::class, 'destroy']);
+Route::post('/departments/{id}/archive', [DepartmentController::class, 'archive']);
+Route::post('/departments/{id}/restore', [DepartmentController::class, 'restore']);
+Route::get('/departments/archived/list', [DepartmentController::class, 'archived']);
+
+// Academic Year routes
+Route::get('/academic-years', [AcademicYearController::class, 'index']);
+Route::post('/academic-years', [AcademicYearController::class, 'store']);
+Route::get('/academic-years/{id}', [AcademicYearController::class, 'show']);
+Route::put('/academic-years/{id}', [AcademicYearController::class, 'update']);
+Route::delete('/academic-years/{id}', [AcademicYearController::class, 'destroy']);
+
+// Profile routes (protected by Sanctum authentication)
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user/profile', [ProfileController::class, 'show']);
+    Route::put('/user/profile', [ProfileController::class, 'update']);
+    Route::post('/user/profile-picture', [ProfileController::class, 'uploadProfilePicture']);
+    Route::put('/user/change-password', [ProfileController::class, 'changePassword']);
+});
+

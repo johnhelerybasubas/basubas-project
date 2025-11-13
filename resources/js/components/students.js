@@ -22,28 +22,17 @@ export default function Students() {
     course: '',
     department: '',
     yearLevel: '',
-    dateEnrolled: '',
+    academicYear: '',
     email: '',
     phone: '',
     address: '',
     profilePicture: null
   });
 
-  const courses = [
-    'Arts & Literature',
-    'Business Administration',
-    'Computer Science',
-    'Engineering',
-    'Nursing'
-  ];
-
-  const departments = [
-    'Liberal Arts',
-    'Business',
-    'Computer Studies Program',
-    'Engineering',
-    'Nursing'
-  ];
+  // Dynamic courses and departments from backend
+  const [courses, setCourses] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  const [academicYears, setAcademicYears] = useState([]);
 
   const yearLevels = ['1st Year', '2nd Year', '3rd Year', '4th Year'];
   const sexOptions = ['Male', 'Female'];
@@ -53,9 +42,51 @@ export default function Students() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // Fetch courses from backend
+  const fetchCourses = async () => {
+    try {
+      const response = await fetch('/api/courses');
+      const data = await response.json();
+      if (data.success) {
+        setCourses(data.courses.map(course => course.name));
+      }
+    } catch (err) {
+      console.error('Error fetching courses:', err);
+    }
+  };
+
+  // Fetch departments from backend
+  const fetchDepartments = async () => {
+    try {
+      const response = await fetch('/api/departments');
+      const data = await response.json();
+      if (data.success) {
+        setDepartments(data.departments.map(dept => dept.name));
+      }
+    } catch (err) {
+      console.error('Error fetching departments:', err);
+    }
+  };
+
+  // Fetch academic years from backend
+  const fetchAcademicYears = async () => {
+    try {
+      const response = await fetch('/api/academic-years');
+      const data = await response.json();
+      if (data.success) {
+        setAcademicYears(data.academicYears.map(ay => ay.year));
+      }
+    } catch (err) {
+      console.error('Error fetching academic years:', err);
+    }
+  };
+
   // Fetch students on component mount
   useEffect(() => {
     fetchStudents();
+    fetchCourses();
+    fetchDepartments();
+    fetchAcademicYears();
   }, []);
 
   // Fetch students from API
@@ -126,7 +157,7 @@ export default function Students() {
           course: '',
           department: '',
           yearLevel: '',
-          dateEnrolled: '',
+          academicYear: '',
           email: '',
           phone: '',
           address: '',
@@ -162,7 +193,7 @@ export default function Students() {
       course: '',
       department: '',
       yearLevel: '',
-      dateEnrolled: '',
+      academicYear: '',
       email: '',
       phone: '',
       address: '',
@@ -200,7 +231,7 @@ export default function Students() {
       course: student.course,
       department: student.department,
       yearLevel: student.year_level,
-      dateEnrolled: student.date_enrolled,
+      academicYear: student.academic_year || '',
       email: student.email,
       phone: student.phone,
       address: student.address,
@@ -234,7 +265,7 @@ export default function Students() {
           course: '',
           department: '',
           yearLevel: '',
-          dateEnrolled: '',
+          academicYear: '',
           email: '',
           phone: '',
           address: '',
@@ -271,7 +302,7 @@ export default function Students() {
       course: '',
       department: '',
       yearLevel: '',
-      dateEnrolled: '',
+      academicYear: '',
       email: '',
       phone: '',
       address: '',
@@ -282,7 +313,7 @@ export default function Students() {
   return (
     <div className="dashboard-shell">
       <aside className="sidebar">
-        <div className="user-profile">
+        <div className="user-profile" onClick={() => navigate('/profile')} style={{ cursor: 'pointer' }}>
           <div className="profile-pic">
             <img src="/images/default-avatar.png" alt="User" onError={(e) => e.target.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="%23ddd"/><text x="50%" y="50%" text-anchor="middle" dy=".3em" fill="%23999" font-size="16">JH</text></svg>'} />
           </div>
@@ -313,7 +344,7 @@ export default function Students() {
             <span className="menu-icon">📊</span>
             Report
           </button>
-          <button className="menu-item">
+          <button className="menu-item" onClick={() => navigate('/settings')}>
             <span className="menu-icon">⚙️</span>
             Settings
           </button>
@@ -474,14 +505,17 @@ export default function Students() {
                       <option key={year} value={year}>{year}</option>
                     ))}
                   </select>
-                  <input
-                    type="date"
-                    name="dateEnrolled"
-                    placeholder="Date Enrolled"
-                    value={formData.dateEnrolled}
+                  <select
+                    name="academicYear"
+                    value={formData.academicYear}
                     onChange={handleInputChange}
                     required
-                  />
+                  >
+                    <option value="">Academic Year</option>
+                    {academicYears.map(year => (
+                      <option key={year} value={year}>{year}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
@@ -648,14 +682,17 @@ export default function Students() {
                       <option key={year} value={year}>{year}</option>
                     ))}
                   </select>
-                  <input
-                    type="date"
-                    name="dateEnrolled"
-                    placeholder="Date Enrolled"
-                    value={formData.dateEnrolled}
+                  <select
+                    name="academicYear"
+                    value={formData.academicYear}
                     onChange={handleInputChange}
                     required
-                  />
+                  >
+                    <option value="">Academic Year</option>
+                    {academicYears.map(year => (
+                      <option key={year} value={year}>{year}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 

@@ -88,7 +88,7 @@ export default function Dashboard() {
   return (
     <div className="dashboard-shell">
       <aside className="sidebar">
-        <div className="user-profile">
+        <div className="user-profile" onClick={() => navigate('/profile')} style={{ cursor: 'pointer' }}>
           <div className="profile-pic">
             <img src="/images/default-avatar.png" alt="User" onError={(e) => e.target.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="%23ddd"/><text x="50%" y="50%" text-anchor="middle" dy=".3em" fill="%23999" font-size="16">JH</text></svg>'} />
           </div>
@@ -119,7 +119,7 @@ export default function Dashboard() {
             <span className="menu-icon">📊</span>
             Report
           </button>
-          <button className="menu-item">
+          <button className="menu-item" onClick={() => navigate('/settings')}>
             <span className="menu-icon">⚙️</span>
             Settings
           </button>
